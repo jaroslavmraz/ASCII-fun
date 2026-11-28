@@ -1,6 +1,6 @@
 # ascii-fun
 
-Terminalova ASCII animacia: bosorka s mackou leti na metle nad nocnym mestom.
+Terminalove ASCII animacie: bosorka s mackou na metle a futbalovy gol s jasajucimi tribunami.
 Su v nej aj netopiere, padajuce hviezdy, blikajuce hviezdy a posuvajuce sa mesto.
 
 ## Live cez curl (bez stiahnutia)
@@ -26,7 +26,24 @@ Donekonecna v PowerShelli:
 while ($true) { curl.exe -s --limit-rate 30k https://raw.githubusercontent.com/jaroslavmraz/ASCII-fun/main/live.txt }
 ```
 
-`live.txt` sa generuje skriptom `./render-live.sh` (spusti ho znova po uprave `bosorka.sh`).
+### Futbal: gol do sibenice a jasajuce tribuny
+
+```
+curl.exe -s --limit-rate 30k https://raw.githubusercontent.com/jaroslavmraz/ASCII-fun/main/futbal.txt
+```
+
+(na macOS / Linux bez `.exe`)
+
+Lokalne: `./futbal.sh` (macOS / Linux, ovladanie rovnake ako pri bosorke).
+
+### Generovanie
+
+Subory pre curl sa generuju skriptom `render-live.sh` (spusti ho znova po uprave animacie):
+
+```bash
+./render-live.sh                            # bosorka.sh -> live.txt
+./render-live.sh futbal.sh futbal.txt 320   # futbal.sh  -> futbal.txt
+```
 
 ## macOS / Linux
 

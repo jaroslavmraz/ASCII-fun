@@ -1,18 +1,22 @@
 #!/usr/bin/env bash
-# render-live.sh - vyrenderuje animaciu do suboru live.txt na prehravanie cez curl.
+# render-live.sh - vyrenderuje animaciu do textoveho suboru na prehravanie cez curl.
 # Subor obsahuje snimky s ANSI escape kodmi; curl --limit-rate ich pusta postupne.
-# Pouzitie: ./render-live.sh [pocet_snimok]   (predvolene 342 = dva prelety bosorky)
+# Pouzitie: ./render-live.sh [skript] [vystup] [pocet_snimok]
+#   ./render-live.sh                              -> bosorka.sh, live.txt, 342 snimok
+#   ./render-live.sh futbal.sh futbal.txt 320     -> futbal.sh, futbal.txt, 320 snimok
 
 set -eu
 cd "$(dirname "$0")"
-N=${1:-342}
+SCRIPT=${1:-bosorka.sh}
+OUTF=${2:-live.txt}
+N=${3:-342}
 E=$'\e'
 
-TERM=xterm COLUMNS=80 LINES=24 bash ./bosorka.sh "$N" </dev/null > live.raw
+TERM=xterm COLUMNS=80 LINES=24 bash "./$SCRIPT" "$N" </dev/null > live.raw
 
-python3 - "$E" <<'PY'
+python3 - "$OUTF" <<'PY'
 import re, sys
-E = sys.argv[1]
+OUTF = sys.argv[1]
 s = open('live.raw', encoding='latin-1').read()
 # odstranit alternativnu obrazovku, skrytie kurzora a zaverecne cistenie od tput
 s = re.sub(r'\x1b\[\?(1049|47|1047|25)[hl]', '', s)
@@ -25,7 +29,7 @@ end = frames.rfind('pauza')
 frames = frames[:end + len('pauza')]
 frames = frames.replace('q = koniec, medzernik = pauza', 'Ctrl+C = koniec   github.com/jaroslavmraz/ASCII-fun')
 out = '\x1b[0m\x1b[2J' + frames + '\x1b[0m\n'
-open('live.txt', 'w', encoding='latin-1', newline='').write(out)
-print(f"live.txt: {len(out)} bajtov, {frames.count(chr(27)+'[H')} snimok")
+open(OUTF, 'w', encoding='latin-1', newline='').write(out)
+print(f"{OUTF}: {len(out)} bajtov, {frames.count(chr(27)+'[H')} snimok")
 PY
 rm -f live.raw
