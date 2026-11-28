@@ -134,23 +134,23 @@ function Frame([int]$t) {
         if ($t % 2 -eq 0) { $script:BX[$i] -= 1 }
         if ($script:BX[$i] -lt -4) { $script:BX[$i] = $W + $rnd.Next(15); $script:BY[$i] = 2 + $rnd.Next($SKY - 6) }
         $ph = (Div $t 2) + $BP[$i]
-        $by = $script:BY[$i] + $TRB[$ph % 8]
-        $bx = $script:BX[$i]
-        if ($ph % 2 -eq 0) { Put $by $bx '^v^' $true } else { Put $by $bx '-v-' $true }
+        $baty = $script:BY[$i] + $TRB[$ph % 8]
+        $batx = $script:BX[$i]
+        if ($ph % 2 -eq 0) { Put $baty $batx '^v^' $true } else { Put $baty $batx '-v-' $true }
     }
 
     # bosorka + macka
-    $sx = ((Div ($t * 2) 3) % ($W + 34)) - 24
-    $sy = 3 + $BOB[(Div $t 3) % 10]
+    $wx = ((Div ($t * 2) 3) % ($W + 34)) - 24
+    $wy = 3 + $BOB[(Div $t 3) % 10]
     for ($k = 1; $k -le 7; $k++) {
-        $ty = $sy + 5 + $TRB[($t + 80 - $k) % 8]
-        Put $ty ($sx + 1 - $k * 2) ([string]$TRC[($k + $t) % $TRC.Length]) $true
+        $ty = $wy + 5 + $TRB[($t + 80 - $k) % 8]
+        Put $ty ($wx + 1 - $k * 2) ([string]$TRC[($k + $t) % $TRC.Length]) $true
     }
     for ($i = 0; $i -lt $S.Count; $i++) {
         $row = $S[$i]
         if ($i -eq 3 -and ($t % 45) -lt 3) { $row = '  /\_/\   ( -_-)' }
         if ($i -eq 4 -and (Div $t 4) % 2 -eq 0) { $row = '~( o.o )___/##\___' }
-        Put ($sy + $i) $sx $row $true
+        Put ($wy + $i) $wx $row $true
     }
 
     # mesto

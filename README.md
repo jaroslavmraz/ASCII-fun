@@ -1,9 +1,13 @@
 # ascii-fun
 
 Terminalove ASCII animacie: bosorka s mackou na metle a futbalovy gol s jasajucimi tribunami.
-Su v nej aj netopiere, padajuce hviezdy, blikajuce hviezdy a posuvajuce sa mesto.
+
+- **Bosorka** (`bosorka.*`, `live.txt`): bosorka s mackou na metle, netopiere, padajuce hviezdy, posuvajuce sa mesto.
+- **Futbal** (`futbal.*`, `futbal.txt`): hrac s cislom 11 kope gol do sibenice, brankar skoci na zlu stranu, tribuny jasaju.
 
 ## Live cez curl (bez stiahnutia)
+
+### Bosorka na metle
 
 Windows (PowerShell alebo cmd, najlepsie vo Windows Terminal):
 
@@ -34,7 +38,7 @@ curl.exe -s --limit-rate 30k https://raw.githubusercontent.com/jaroslavmraz/ASCI
 
 (na macOS / Linux bez `.exe`)
 
-Lokalne: `./futbal.sh` (macOS / Linux, ovladanie rovnake ako pri bosorke).
+Lokalne: macOS / Linux `./futbal.sh`, Windows dvojklik na `futbal.bat` (ovladanie rovnake ako pri bosorke).
 
 ### Generovanie
 
@@ -48,16 +52,19 @@ Subory pre curl sa generuju skriptom `render-live.sh` (spusti ho znova po uprave
 ## macOS / Linux
 
 ```bash
-chmod +x bosorka.sh
+chmod +x bosorka.sh futbal.sh
 ./bosorka.sh
+./futbal.sh
 ```
 
 Bezi aj na bash 3.2 (predvoleny na macOS).
 
 ## Windows
 
-Daj `bosorka.ps1` a `bosorka.bat` do jedneho priecinka a dvojklikni na `bosorka.bat`.
-Rucne: `powershell -NoProfile -ExecutionPolicy Bypass -File bosorka.ps1`
+Daj `.ps1` a `.bat` subor do jedneho priecinka a dvojklikni na `.bat`:
+
+- bosorka: `bosorka.bat` (rucne `powershell -NoProfile -ExecutionPolicy Bypass -File bosorka.ps1`)
+- futbal: `futbal.bat` (rucne `powershell -NoProfile -ExecutionPolicy Bypass -File futbal.ps1`)
 
 ## Ovladanie
 
